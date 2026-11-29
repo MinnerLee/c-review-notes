@@ -158,6 +158,8 @@ function mountPatternReview(root, bank) {
       </header>
       <div class="review-toolbar">
         <label class="pattern-search"><span>搜索题型</span><input id="pattern-search" type="search" placeholder="例如补码、归并、链表" autocomplete="off"></label>
+        <a class="button" href="exam.html#exam-modes">进入整卷模拟</a>
+        <a class="button" href="exam.html?view=mistakes">进入错题本</a>
         <button id="review-print" class="button" type="button">打印复习讲义</button>
         <p id="pattern-results" class="progress-text" role="status"></p>
       </div>

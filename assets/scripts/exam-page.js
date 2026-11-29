@@ -1,6 +1,6 @@
 'use strict';
 
-select('exam-intro').textContent = '按题型和知识块找题，勾选组卷，或从筛选结果中随机抽题。';
+select('exam-intro').textContent = '选一套卷限时模拟，或按知识块和题型抽题练习。作答与草稿会保存在当前浏览器。';
 mountTheme();
 mountQuiz();
 document.getElementById('exam-quiz').addEventListener('click', async event => {

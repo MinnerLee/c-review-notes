@@ -7,19 +7,19 @@ const codeBlock = (source) => '<div class="code-block"><div class="code-head"><s
 const tree = (source) => '<pre class="tree">' + htmlEscape(source.trim()) + '</pre>';
 const lesson = (id, title, body) => ({ id, title, body });
 const lessonGroups = [
-  { id: 'getting-started', title: '计算机基础与编译', summary: '课程路线、计算机组成、操作系统与 C 程序的构建和运行。',
+  { id: 'getting-started', review: 'computer', title: '计算机基础与编译', summary: '课程路线、计算机组成、操作系统与 C 程序的构建和运行。',
     chapters: ['notes-course-intro', 'notes-lecture-1', 'notes-exam-guide', 'notes-toolchain'] },
-  { id: 'language', title: '类型、表达式与控制流', summary: '数制、补码、运算规则、分支与循环。',
+  { id: 'language', review: 'language', title: '类型、表达式与控制流', summary: '数制、补码、运算规则、分支与循环。',
     chapters: ['basics', 'notes-language', 'notes-lecture-2', 'bits'] },
-  { id: 'input-output', title: '输入输出与字符串', summary: '格式串、整行读取、字符数组和字符串函数。',
+  { id: 'input-output', review: 'strings', title: '输入输出与字符串', summary: '格式串、整行读取、字符数组和字符串函数。',
     chapters: ['io', 'notes-streams', 'notes-strings'] },
-  { id: 'array-data', title: '数组、矩阵与结构体', summary: '一维与二维数组、排序查找、PTA 题解和记录建模。',
+  { id: 'array-data', review: 'arrays', title: '数组、矩阵与结构体', summary: '一维与二维数组、排序查找、PTA 题解和记录建模。',
     chapters: ['arrays', 'notes-array-course', 'notes-array-patterns', 'notes-arrays', 'notes-records'] },
-  { id: 'functions-memory', title: '函数、指针与内存', summary: '参数传递、活动记录、数组指针和动态分配。',
+  { id: 'functions-memory', review: 'memory', title: '函数、指针与内存', summary: '参数传递、活动记录、数组指针和动态分配。',
     chapters: ['functions', 'pointers', 'notes-function-model', 'notes-memory-guide', 'notes-functions', 'notes-pointers'] },
-  { id: 'algorithm-methods', title: '迭代、枚举与状态机', summary: '从状态更新推导算法，练数位处理、质数和约瑟夫环。',
+  { id: 'algorithm-methods', review: 'algorithms', title: '迭代、枚举与状态机', summary: '从状态更新推导算法，练数位处理、质数和约瑟夫环。',
     chapters: ['notes-methods', 'primes', 'notes-basics', 'notes-josephus'] },
-  { id: 'recursion-search', title: '递归、回溯与搜索', summary: '调用树、汉诺塔、斐波那契、迷宫和连通块。',
+  { id: 'recursion-search', review: 'recursion', title: '递归、回溯与搜索', summary: '调用树、汉诺塔、斐波那契、迷宫和连通块。',
     chapters: ['recursion', 'notes-recursion-course', 'notes-algorithm-guide', 'notes-recursion', 'grid', 'notes-grid'] },
   { id: 'exam-practice', title: '历年试卷与考前复习', summary: '按卷次回查考点，做题型练习、上机复盘和错题自测。',
     chapters: ['notes-all-exam-topics', 'notes-autumn-2026', 'notes-first-lab', 'patterns', 'exam', 'notes-exam', 'notes-index', 'notes-checks'] }

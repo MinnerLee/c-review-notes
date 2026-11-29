@@ -1,9 +1,11 @@
 {
   "name": "c-review-notes",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-library.mjs",
+    "build": "npm run build:notes && npm run build:bank && npm run build:rust",
+    "build:notes": "node scripts/build-library.mjs",
+    "build:bank": "node scripts/build-bank.mjs",
     "build:rust": "node scripts/build-rust-core.mjs",
     "import-notes": "node scripts/import-notes.mjs"
   },

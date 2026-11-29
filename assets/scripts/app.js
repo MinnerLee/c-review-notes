@@ -88,6 +88,7 @@ function outlineLinks(chapterId, sections) {
 }
 
 const homeSections = [
+  { id: 'study-path', title: '复习路线' },
   { id: 'course-guide', title: '知识目录' },
   ...lessonGroups.map((group) => ({ id: 'topic-' + group.id, title: group.title })),
   { id: 'exam-knowledge', title: '历年考点地图' },
@@ -113,6 +114,15 @@ function drawHome() {
       <div class="hero-example" aria-label="C 语言示例">
         <div class="hero-example-label">echo.c</div><pre><code>${example}</code></pre>
       </div>
+    </section>
+    <section class="home-section" id="study-path">
+      <h2>复习路线</h2>
+      <ol class="study-path">
+        <li><a href="#home/exam-knowledge">课程与考纲总览</a><span>查看考点覆盖和复习进度</span></li>
+        <li><a href="#home/course-guide">分模块精学</a><span>按目录学习并标记已复习</span></li>
+        <li><a href="review.html">题型专项巩固</a><span>对照例题推导，练关联题</span></li>
+        <li><a href="exam.html#exam-modes">整卷模拟与复盘</a><span><a href="exam.html?view=mistakes">进入错题本</a></span></li>
+      </ol>
     </section>
     <section class="home-section" id="course-guide">
       <h2>知识目录</h2>
@@ -158,6 +168,7 @@ function drawChapter(chapter) {
     <h1>${chapter.title}</h1><p class="lede">${chapter.summary}</p>
     <details class="mobile-outline"><summary>本章目录</summary><nav aria-label="本章目录">${outlineLinks(chapter.id, chapter.sections)}</nav></details>
     <div class="article-body">${chapter.sections.map((item) => `<section id="${item.id}"><h2>${htmlEscape(item.title)}</h2>${item.body}</section>`).join('')}</div>
+    <p class="study-next"><a class="button" href="review.html${group.review ? '#topic-' + group.review : ''}">学完去刷题</a></p>
     <div class="article-footer">
       ${last ? `<a href="${chapterUrl(last.id)}">上一篇 · ${last.title}</a>` : `<a href="${catalogHash(group)}">返回主题目录</a>`}
       <button class="button" type="button" id="mark-complete"></button>
@@ -187,7 +198,7 @@ function drawChapter(chapter) {
 
 let visibleChapter;
 function drawRoute() {
-  const [id, requestedSection] = location.hash.slice(1).split('/');
+  const { chapter: id, section: requestedSection } = studyCore({ op: 'route', hash: location.hash });
   if (id === 'patterns') {
     location.replace(chapterUrl('patterns', requestedSection));
     return;
@@ -226,7 +237,7 @@ function drawRoute() {
   });
   setMenu(false);
   catalog.open = false;
-  const destination = section && select(section);
+  const destination = section ? select(section) : null;
   if (destination?.matches('.home-topic')) destination.open = true;
   if (destination && main.contains(destination)) destination.scrollIntoView();
   else window.scrollTo(0, 0);
@@ -310,6 +321,10 @@ const searchIndex = lessonGroups.map((group) => ({
     url: chapterUrl(chapter.id, nested.id), title: nested.title, subtitle: chapter.title + ' · ' + item.title, text: ''
   }))])
 ].map((item) => ({ ...item, chapterId: chapter.id }))));
+studyCore({ op: 'load_search', entries: searchIndex.map(item => ({
+  chapter: item.chapterId, title: item.title.toLowerCase(),
+  text: (item.title + ' ' + item.subtitle + ' ' + item.text).toLowerCase()
+})) });
 
 function searchSnippet(item, words) {
   const source = item.text || item.subtitle;
@@ -327,10 +342,8 @@ function drawSearch() {
   }
   const words = query.split(/\s+/);
   const thisChapter = select('search-scope').value === 'chapter';
-  const matches = searchIndex.filter((item) => {
-    const haystack = (item.title + ' ' + item.subtitle + ' ' + item.text).toLowerCase();
-    return (!thisChapter || item.chapterId === visibleChapter) && words.every((word) => haystack.includes(word));
-  }).sort((a, b) => Number(b.title.toLowerCase().includes(query)) - Number(a.title.toLowerCase().includes(query)));
+  const matches = studyCore({ op: 'search', query, chapter: thisChapter ? visibleChapter : null })
+    .map(index => searchIndex[index]);
 
   results.innerHTML = matches.length
     ? `<p class="search-message">找到 ${matches.length} 项${matches.length > 12 ? '，显示前 12 项' : ''}</p>` +
