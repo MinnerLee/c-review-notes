@@ -1347,7 +1347,7 @@ S
 | [25–26 上信通期末回忆卷](https://wiki.byrdocs.org/exam/25-26-1-%E8%AE%A1%E7%AE%97%E5%AF%BC%E8%AE%BA%E4%B8%8E%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1-%E6%9C%9F%E6%9C%AB%EF%BC%88%E4%BF%A1%E6%81%AF%E4%B8%8E%E9%80%9A%E4%BF%A1%E5%B7%A5%E7%A8%8B%E5%AD%A6%E9%99%A2%EF%BC%89/) | 电商优惠、整行大小写、赛事积分、全部质数对、加权票数排名 | [分支](#exam-all-language)、[字符](#exam-all-strings)、[数位与质数](#exam-all-algorithms)、[结构体](#exam-all-arrays) |
 | [25–26 上计算机、网安、未来期末回忆卷](https://wiki.byrdocs.org/exam/25-26-1-%E8%AE%A1%E7%AE%97%E5%AF%BC%E8%AE%BA%E4%B8%8E%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1-%E6%9C%9F%E6%9C%AB%EF%BC%88%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E9%99%A2-%E7%BD%91%E7%BB%9C%E7%A9%BA%E9%97%B4%E5%AE%89%E5%85%A8%E5%AD%A6%E9%99%A2-%E6%9C%AA%E6%9D%A5%E5%AD%A6%E9%99%A2%EF%BC%89/) | 多维数组、字符去重、纸牌计点、紧凑数据的指针索引、订单与最大池化，8-1 至 8-3 的存储程序、通用对象指针、变长记录和输出参数 | [基础](#exam-all-computer)、[字符串](#exam-all-strings)、[数组](#exam-all-arrays)、[内存](#exam-all-memory) |
 | [25–26 上电子、集成电路期末回忆卷](https://wiki.byrdocs.org/exam/25-26-1-%E8%AE%A1%E7%AE%97%E5%AF%BC%E8%AE%BA%E4%B8%8E%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1-%E6%9C%9F%E6%9C%AB/) | 容量和数制、补码减法、静态与外部变量、OSI、操作系统与冯·诺依曼机 | [基础](#exam-all-computer)、[数制](#exam-all-language)、[内存](#exam-all-memory) |
-| [2026–2027 学年第一学期期中](../paper-2026-midterm.html) | 基数与地址容量、短路和分支贯穿、整数提升及栈的进入与返回；第二次机考的数位截取、分数通分、逆推、状态模拟和回文质数 | [表达式](#exam-all-language)、[函数栈](#exam-all-memory)、[整数算法](#exam-all-algorithms) |
+| [2026–2027 学年第一学期期中](../docs/paper-2026-midterm.html) | 基数与地址容量、短路和分支贯穿、整数提升及栈的进入与返回；第二次机考的数位截取、分数通分、逆推、状态模拟和回文质数 | [表达式](#exam-all-language)、[函数栈](#exam-all-memory)、[整数算法](#exam-all-algorithms) |
 
 **26–27 上学期第二次机考的边界。** 6-1 先用十的幂确定拼接位置，有前导零时按整数输出。6-2 计算最小公倍数先除后乘，即使公分母可存入 `long long`，通分后的分子和也可能需要 `unsigned long long`。7-1 倒推得到 1 后已抵达不动点，组数再大也可结束。7-2 用至少执行一次的循环数位，正确处理 0。7-3 先算好新值再更新三个转轮，零次变换时只接受目标本身。8-4 先判回文，再对候选数试除到平方根。
 
@@ -1361,29 +1361,29 @@ S
 
 ### 逐题知识索引
 
-期中考试与第二次机考共 19 题。下面按原题号定位知识点。完整条件、样例和 C11 参考代码见 [试卷题解](../paper-2026-midterm.html)。
+期中考试与第二次机考共 19 题。下面按原题号定位知识点。完整条件、样例和 C11 参考代码见 [试卷题解](../docs/paper-2026-midterm.html)。
 
 | 原题 | 对应知识 | 做题时先检查 |
 | --- | --- | --- |
-| [2-1](../paper-2026-midterm.html#q-2-1) | [语言层次](#exam-all-computer) | 能否直接执行、是否依赖指令集、是否要描述步骤。 |
-| [2-2](../paper-2026-midterm.html#q-2-2) | [宏、比较、原型和绝对值](#2026-exam-expressions) | 先看语法，再看合法写法是否达到了题面的目的。 |
-| [2-3](../paper-2026-midterm.html#q-2-3) | [进制表示](#exam-all-language) | 先检查每个数码是否合法，再按位权换成同一进制。 |
-| [2-4](../paper-2026-midterm.html#q-2-4) | [短路和除零](#2026-exam-expressions) | 先算左操作数，确定右侧会不会执行。 |
-| [2-5](../paper-2026-midterm.html#q-2-5) | [算法特征和描述方法](#exam-all-algorithms) | 自然语言可以写得明确，算法可以没有输入。 |
-| [2-6](../paper-2026-midterm.html#q-2-6) | [按字节编址](#2026-exam-expressions) | 先算地址个数，再乘单个地址能定位的字节数。 |
-| [2-7](../paper-2026-midterm.html#q-2-7) | [函数原型、按值传参与调用](#exam-all-memory) | 分清声明和定义、顺序和嵌套调用，地址也按值传入。 |
-| [2-8](../paper-2026-midterm.html#q-2-8) | [逻辑取反与计数](#2026-exam-expressions) | 每个 !x 只产生 0 或 1，三项相加得到零元素个数。 |
-| [2-9](../paper-2026-midterm.html#q-2-9) | [逗号表达式和分支贯穿](#2026-exam-expressions) | 确认分支入口，再找真正退出的 break。 |
-| [2-10](../paper-2026-midterm.html#q-2-10) | [经典五部件、结构化设计和穷举](#2026-exam-expressions) | 检查「有界」是否还意味着候选有限且可枚举。 |
-| [6-1](../paper-2026-midterm.html#q-6-1) | [借助十的幂取位和拼接](#2026-exam-integers) | 固定保留 n 个位置，按整数输出时前导零自然消失。 |
-| [6-2](../paper-2026-midterm.html#q-6-2) | [最大公约数、通分、约分与范围](#2026-exam-integers) | 公分母和通分后分子之和分别验范围。 |
-| [7-1](../paper-2026-midterm.html#q-7-1) | [逆向递推和不动点](#2026-exam-state) | 倒推按反序撤销操作，达到 1 后可提前结束。 |
-| [7-2](../paper-2026-midterm.html#q-7-2) | [哨兵输入和十进制位数](#2026-exam-state) | −1 只结束当前组，0 自身有一位。 |
-| [7-3](../paper-2026-midterm.html#q-7-3) | [有限状态、字典序枚举](#2026-exam-state) | 从旧状态算出新状态，检查变换零次的情况。 |
-| [8-1](../paper-2026-midterm.html#q-8-1) | [类型的取值、表示与操作](#2026-exam-functions) | 三个要素都要说明它怎样影响编译或执行。 |
-| [8-2](../paper-2026-midterm.html#q-8-2) | [整数提升和形参转换](#2026-exam-functions) | 从两个 char 操作数开始，按表达式和调用两个阶段追踪。 |
-| [8-3](../paper-2026-midterm.html#q-8-3) | [调用栈和返回序列](#2026-exam-functions) | 只允许栈顶返回，出栈后恢复它的调用者。 |
-| [8-4](../paper-2026-midterm.html#q-8-4) | [回文、试除和模块拆分](#2026-exam-integers) | 按小问写接口、参数、返回值和 main 的调用顺序。 |
+| [2-1](../docs/paper-2026-midterm.html#q-2-1) | [语言层次](#exam-all-computer) | 能否直接执行、是否依赖指令集、是否要描述步骤。 |
+| [2-2](../docs/paper-2026-midterm.html#q-2-2) | [宏、比较、原型和绝对值](#2026-exam-expressions) | 先看语法，再看合法写法是否达到了题面的目的。 |
+| [2-3](../docs/paper-2026-midterm.html#q-2-3) | [进制表示](#exam-all-language) | 先检查每个数码是否合法，再按位权换成同一进制。 |
+| [2-4](../docs/paper-2026-midterm.html#q-2-4) | [短路和除零](#2026-exam-expressions) | 先算左操作数，确定右侧会不会执行。 |
+| [2-5](../docs/paper-2026-midterm.html#q-2-5) | [算法特征和描述方法](#exam-all-algorithms) | 自然语言可以写得明确，算法可以没有输入。 |
+| [2-6](../docs/paper-2026-midterm.html#q-2-6) | [按字节编址](#2026-exam-expressions) | 先算地址个数，再乘单个地址能定位的字节数。 |
+| [2-7](../docs/paper-2026-midterm.html#q-2-7) | [函数原型、按值传参与调用](#exam-all-memory) | 分清声明和定义、顺序和嵌套调用，地址也按值传入。 |
+| [2-8](../docs/paper-2026-midterm.html#q-2-8) | [逻辑取反与计数](#2026-exam-expressions) | 每个 !x 只产生 0 或 1，三项相加得到零元素个数。 |
+| [2-9](../docs/paper-2026-midterm.html#q-2-9) | [逗号表达式和分支贯穿](#2026-exam-expressions) | 确认分支入口，再找真正退出的 break。 |
+| [2-10](../docs/paper-2026-midterm.html#q-2-10) | [经典五部件、结构化设计和穷举](#2026-exam-expressions) | 检查「有界」是否还意味着候选有限且可枚举。 |
+| [6-1](../docs/paper-2026-midterm.html#q-6-1) | [借助十的幂取位和拼接](#2026-exam-integers) | 固定保留 n 个位置，按整数输出时前导零自然消失。 |
+| [6-2](../docs/paper-2026-midterm.html#q-6-2) | [最大公约数、通分、约分与范围](#2026-exam-integers) | 公分母和通分后分子之和分别验范围。 |
+| [7-1](../docs/paper-2026-midterm.html#q-7-1) | [逆向递推和不动点](#2026-exam-state) | 倒推按反序撤销操作，达到 1 后可提前结束。 |
+| [7-2](../docs/paper-2026-midterm.html#q-7-2) | [哨兵输入和十进制位数](#2026-exam-state) | −1 只结束当前组，0 自身有一位。 |
+| [7-3](../docs/paper-2026-midterm.html#q-7-3) | [有限状态、字典序枚举](#2026-exam-state) | 从旧状态算出新状态，检查变换零次的情况。 |
+| [8-1](../docs/paper-2026-midterm.html#q-8-1) | [类型的取值、表示与操作](#2026-exam-functions) | 三个要素都要说明它怎样影响编译或执行。 |
+| [8-2](../docs/paper-2026-midterm.html#q-8-2) | [整数提升和形参转换](#2026-exam-functions) | 从两个 char 操作数开始，按表达式和调用两个阶段追踪。 |
+| [8-3](../docs/paper-2026-midterm.html#q-8-3) | [调用栈和返回序列](#2026-exam-functions) | 只允许栈顶返回，出栈后恢复它的调用者。 |
+| [8-4](../docs/paper-2026-midterm.html#q-8-4) | [回文、试除和模块拆分](#2026-exam-integers) | 按小问写接口、参数、返回值和 main 的调用顺序。 |
 
 <a name="2026-exam-expressions"></a>
 

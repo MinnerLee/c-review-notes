@@ -4,12 +4,12 @@
 
 | 内容 | 重构前 | 重构后 |
 | --- | --- | --- |
-| 网页入口 | 根目录四个 HTML | 原路径保留，旧链接可直接打开 |
-| 界面脚本和样式 | 根目录 JavaScript 和 CSS | `assets/scripts/`、`assets/styles/` |
-| 题目、题型映射和参考代码 | 根目录的题库脚本 | `data/`，由构建脚本解析并校验 |
-| 静态产物 | 根目录的讲义和 WASM | `assets/generated/` 的讲义、题库和内嵌 WASM |
-| Rust | `rust-core/` | 根目录 Cargo workspace，核心在 `crates/rust-core/` |
-| 笔记和构建 | `notes/`、`scripts/` | 保持路径，`docs/` 记录架构和迁移 |
+| 网页入口 | 根目录四个 HTML | `docs/`，GitHub Pages 从该目录发布 |
+| 界面脚本和样式 | 根目录 JavaScript 和 CSS | `docs/assets/scripts/`、`docs/assets/styles/` |
+| 题目、题型映射和参考代码 | 根目录的题库脚本 | 题库源数据在 `data/`，网页数据在 `docs/data/` |
+| 静态产物 | 根目录的讲义和 WASM | `docs/assets/generated/` 的讲义、题库和内嵌 WASM |
+| Rust | `rust-core/` | `crates/Cargo.toml` 定义工作区，核心在 `crates/rust-core/` |
+| 笔记和构建 | `notes/`、`scripts/` | 笔记在 `notes/`，npm 配置和构建脚本在 `scripts/` |
 
 ## 技术选型
 
@@ -31,4 +31,4 @@
 
 ## 验证
 
-运行 `cargo check --locked --workspace`、`cargo clippy --locked --workspace --all-targets -- -D warnings`、`cargo test --locked` 和 `npm run build`。回归时比对迁移前后的题库及讲义，检查原题链接、移动端布局、复习进度、主题、收藏和错题缓存，再实际走一轮随机练习和模拟考试。
+在 `crates/` 下运行 `cargo check --locked --workspace`、`cargo clippy --locked --workspace --all-targets -- -D warnings` 和 `cargo test --locked`，在 `scripts/` 下运行 `npm run build`。回归时比对迁移前后的题库及讲义，检查原题链接、移动端布局、复习进度、主题、收藏和错题缓存，再实际走一轮随机练习和模拟考试。

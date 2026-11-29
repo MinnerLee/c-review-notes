@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "build": "npm run build:notes && npm run build:bank && npm run build:rust",
-    "build:notes": "node scripts/build-library.mjs",
-    "build:bank": "node scripts/build-bank.mjs",
-    "build:rust": "node scripts/build-rust-core.mjs",
-    "import-notes": "node scripts/import-notes.mjs"
+    "build:notes": "node build-library.mjs",
+    "build:bank": "node build-bank.mjs",
+    "build:rust": "node build-rust-core.mjs",
+    "import-notes": "node import-notes.mjs"
   },
   "devDependencies": {
     "markdown-it": "15.0.3"

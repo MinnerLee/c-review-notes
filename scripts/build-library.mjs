@@ -3,7 +3,7 @@ import MarkdownIt from 'markdown-it';
 
 const input = new URL('../notes/c-study-notes.md', import.meta.url);
 const extension = new URL('../notes/c-course-guide.md', import.meta.url);
-const output = new URL('../assets/generated/library.js', import.meta.url);
+const output = new URL('../docs/assets/generated/library.js', import.meta.url);
 const markdown = new MarkdownIt({ html: false });
 const { escapeHtml } = markdown.utils;
 const chapters = new Map([
@@ -119,8 +119,8 @@ markdown.renderer.rules.link_open = (list, index, options, env, renderer) => {
     const key = decodeURIComponent(href.slice(href.indexOf('#') + 1));
     if (destinations.has(key)) token.attrSet('href', destinations.get(key));
     else unresolved.add(key);
-  } else if (href && /^\.\.\/paper-2026-midterm\.html(?:#q-[2678]-\d+)?$/.test(href)) {
-    token.attrSet('href', href.slice(3));
+  } else if (href && /^\.\.\/docs\/paper-2026-midterm\.html(?:#q-[2678]-\d+)?$/.test(href)) {
+    token.attrSet('href', href.slice('../docs/'.length));
   } else if (href && !href.startsWith('https://')) {
     throw new Error('Unsupported outbound link: ' + href);
   }

@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/rust-core"]
+members = ["rust-core"]
 resolver = "3"
 
 [profile.release]
