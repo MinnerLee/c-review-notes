@@ -9,6 +9,16 @@ const examTopics = [
   ['recursion', '递归、回溯与搜索', '#notes-recursion-course']
 ];
 
+const examKnowledgeAnchors = {
+  computer: 'exam-all-computer',
+  language: 'exam-all-language',
+  strings: 'exam-all-strings',
+  arrays: 'exam-all-arrays',
+  memory: 'exam-all-memory',
+  algorithms: 'exam-all-algorithms',
+  recursion: 'exam-all-recursion'
+};
+
 const coursePracticeQuestions = [
   ['link-object', 'computer', 'midterm', 'choice', '调用处能看到函数原型，单独编译 main.c 已成功，但生成可执行文件时报 undefined reference。该先检查什么？', ['链接命令是否包含定义所在的目标文件或库', 'main 函数的变量名是否超过 8 个字符', '系统是否已经运行目标程序', '是否把变量写成了十六进制'], '声明供编译器核对接口，实际定义需要在链接时提供。', 0],
   ['translation-role', 'computer', 'midterm', 'choice', '在通常的 C 构建流程中，#include 由哪个阶段处理？', ['加载', '链接', '汇编', '预处理'], '预处理在编译之前处理头文件包含、宏展开和条件编译。', 3],

@@ -1,9 +1,10 @@
 {
   "name": "c-review-notes",
-  "version": "1.3.5",
+  "version": "1.4.0",
   "private": true,
   "scripts": {
     "build": "node scripts/build-library.mjs",
+    "build:rust": "node scripts/build-rust-core.mjs",
     "import-notes": "node scripts/import-notes.mjs"
   },
   "devDependencies": {

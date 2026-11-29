@@ -198,9 +198,27 @@ const legacyReviewMetadata = {
   'prime-pair': ['algorithms', 'pdf22en-g byr25mid-c2 byr25com-goldbach repeated-factors goldbach exercise-factor-digits exercise-prime-pairs']
 };
 
+const autumnReviewQuestions = {
+  systems: '2-6',
+  'build-chain': '2-1',
+  'radix-width': '2-3',
+  'types-expressions': '2-2 8-1 8-2',
+  'logical-bits': '2-4 2-8',
+  'control-flow': '2-9',
+  'functions-stack': '2-7 8-3',
+  'algorithm-invariants': '2-5 2-10 7-1',
+  'digit-iteration': '6-1 7-2',
+  'euclid-enumerate': '6-2',
+  'state-search': '7-3',
+  'prime-pair': '8-4'
+};
+
 const reviewQuestionIdsByPattern = new Map([
   ...Object.entries(legacyReviewMetadata).map(([id, [, ids]]) => [id, ids]),
   ...reviewTopicDefinitions.map(([id, , , , , , , , , ids]) => [id, ids])
-].map(([id, ids]) => [id, ids.split(' ').filter(Boolean)]));
+].map(([id, ids]) => [id, [
+  ...ids.split(' ').filter(Boolean),
+  ...(autumnReviewQuestions[id]?.split(' ').map(number => 'mid26-' + number) ?? [])
+]]));
 
 const reviewPatternTitle = (id) => reviewTopicDefinitions.find(([patternId]) => patternId === id)?.[1];

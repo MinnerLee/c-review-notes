@@ -7,8 +7,8 @@ const codeBlock = (source) => '<div class="code-block"><div class="code-head"><s
 const tree = (source) => '<pre class="tree">' + htmlEscape(source.trim()) + '</pre>';
 const lesson = (id, title, body) => ({ id, title, body });
 const lessonGroups = [
-  { id: 'getting-started', title: '课程入门与编译', summary: '先了解课程，再跑通第一个 C 程序。',
-    chapters: ['notes-course-intro', 'notes-lecture-1', 'notes-toolchain'] },
+  { id: 'getting-started', title: '计算机基础与编译', summary: '课程路线、计算机组成、操作系统与 C 程序的构建和运行。',
+    chapters: ['notes-course-intro', 'notes-lecture-1', 'notes-exam-guide', 'notes-toolchain'] },
   { id: 'language', title: '类型、表达式与控制流', summary: '数制、补码、运算规则、分支与循环。',
     chapters: ['basics', 'notes-language', 'notes-lecture-2', 'bits'] },
   { id: 'input-output', title: '输入输出与字符串', summary: '格式串、整行读取、字符数组和字符串函数。',
@@ -21,8 +21,8 @@ const lessonGroups = [
     chapters: ['notes-methods', 'primes', 'notes-basics', 'notes-josephus'] },
   { id: 'recursion-search', title: '递归、回溯与搜索', summary: '调用树、汉诺塔、斐波那契、迷宫和连通块。',
     chapters: ['recursion', 'notes-recursion-course', 'notes-algorithm-guide', 'notes-recursion', 'grid', 'notes-grid'] },
-  { id: 'exam-practice', title: '题型练习与考前复习', summary: '题型地图、历年考点、上机复盘和错题自测。',
-    chapters: ['patterns', 'exam', 'notes-first-lab', 'notes-exam-guide', 'notes-exam', 'notes-index', 'notes-checks'] }
+  { id: 'exam-practice', title: '历年试卷与考前复习', summary: '按卷次回查考点，做题型练习、上机复盘和错题自测。',
+    chapters: ['notes-all-exam-topics', 'notes-autumn-2026', 'notes-first-lab', 'patterns', 'exam', 'notes-exam', 'notes-index', 'notes-checks'] }
 ];
 
 const quizQuestions = [

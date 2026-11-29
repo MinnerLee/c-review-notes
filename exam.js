@@ -19,13 +19,22 @@ function rememberResult(question, correct) {
   setPreference(mistakeKey, JSON.stringify([...examMistakes]));
 }
 
-function normalizeBlank(value) {
-  return value.trim().normalize('NFKC').replace(/−/g, '-').replace(/[ \t]+/g, '').toLowerCase();
+function isCorrect(question, response) {
+  if (question.type === 'choice' || question.type === 'judge') return examAnswersMatch(response, String(question.correct));
+  return question.choices.some((answer) => examAnswersMatch(response, answer, true));
 }
 
-function isCorrect(question, response) {
-  if (question.type === 'choice' || question.type === 'judge') return response === String(question.correct);
-  return question.choices.some((answer) => normalizeBlank(answer) === normalizeBlank(response));
+function examPaperPrompt(question) {
+  const format = (label, value) => value ? '<p><strong>' + label + '</strong>　' + htmlEscape(value) + '</p>' : '';
+  return (question.questionCode ? codeBlock(question.questionCode) : '') +
+    format('输入格式', question.input) + format('输出格式', question.output) +
+    (question.signature ? '<p><strong>函数接口</strong></p>' + codeBlock(question.signature) : '') +
+    (question.judge ? '<details><summary>评测程序示例</summary>' + codeBlock(question.judge) + '</details>' : '') +
+    (question.samples?.map(([input, output], index) => '<div class="exam-case">' +
+      '<div><strong>样例 ' + (index + 1) + ' 输入</strong>' + tree(input) + '</div>' +
+      '<div><strong>样例 ' + (index + 1) + ' 输出</strong>' + tree(output) + '</div></div>').join('') ?? '') +
+    (question.tasks ? '<ol>' + question.tasks.map(task => '<li>' + htmlEscape(task) + '</li>').join('') + '</ol>' : '') +
+    format('答题要求', question.instruction) + format('限制', question.limits);
 }
 
 function mountQuiz() {
@@ -175,7 +184,8 @@ function mountQuiz() {
       const label = htmlEscape(`${question.paper.title} · ${question.location}`);
       const attachment = window.examLocalPaperFiles?.[question.paper.id];
       const page = /^第(\d+)/.exec(question.location)?.[1];
-      const href = question.paper.url || (attachment ? attachment + (page ? '#page=' + page : '') : '');
+      const href = question.paperQuestion ? 'paper-2026-midterm.html#q-' + question.location :
+        question.paper.url || (attachment ? attachment + (page ? '#page=' + page : '') : '');
       return `<p class="exam-reference">${htmlEscape(question.provenance)} · ${href ? `<a href="${href}" target="_blank" rel="noopener">${label} ↗</a>` : label}</p>`;
     }
     if (!question.source) return '';
@@ -195,10 +205,12 @@ function mountQuiz() {
     } else {
       const exercise = question.exercise;
       feedback.innerHTML = exercise ? codingExerciseMarkup(exercise) :
-        `<p class="exam-solution-text">${htmlEscape(question.reason)}</p>${question.diagram ? tree(question.diagram) : ''}`;
+        `<p class="exam-solution-text">${htmlEscape(question.reason)}</p>${question.diagram ? tree(question.diagram) : ''}` +
+        (question.referenceCode ? '<p><strong>完整 C11 代码</strong></p>' + codeBlock(question.referenceCode) : '');
     }
-    const [, label, destination] = examTopics.find(([id]) => id === question.topic);
-    feedback.insertAdjacentHTML('beforeend', `<a class="exam-reference" href="index.html${destination}">复习${label}</a>`);
+    const [, label] = examTopics.find(([id]) => id === question.topic);
+    const destination = examNoteLinks[question.paperQuestion ? '2026-exam-index' : examKnowledgeAnchors[question.topic]];
+    feedback.insertAdjacentHTML('beforeend', `<a class="exam-reference" href="index.html${destination}">${question.paperQuestion ? '回查本卷逐题知识索引' : '复习' + label}</a>`);
   }
 
   function drawQuestions() {
@@ -229,6 +241,7 @@ function mountQuiz() {
         <p class="exam-type">${examQuestionTypes[question.type]} · ${topicTitle(question.topic)}</p>
         ${question.title || question.prompt.includes('\n') ? `<p class="exam-prompt">${htmlEscape(question.title ? question.prompt : question.prompt.split('\n').slice(1).join('\n'))}</p>` : ''}
         ${question.exercise?.signature ? codeBlock(question.exercise.signature) : ''}
+        ${question.paperQuestion ? examPaperPrompt(question.paperQuestion) : ''}
         ${sourceMarkup(question)}${question.sourceMissing ? '<p class="exam-source-missing">题图暂缺，可先跳过本题。</p>' : ''}${inputs}
         ${attempt.mode !== 'mock' ? `<button type="button" class="button exam-check">${isObjective ? '核对本题' : '查看参考解法'}</button>` : ''}
         <div class="feedback" role="status" hidden></div>
@@ -292,11 +305,7 @@ function mountQuiz() {
   random.addEventListener('click', () => {
     const requested = Math.max(1, Math.floor(Number(select('exam-random-count').value) || 10));
     const count = Math.min(requested, available.length);
-    const shuffled = [...available];
-    for (let i = 0; i < count; i++) {
-      const j = i + Math.floor(Math.random() * (shuffled.length - i));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
+    const shuffled = shuffleExamQuestions(available);
     begin(shuffled.slice(0, count), `随机抽题 · ${count} 题${count < requested ? '（已抽完符合条件的题）' : ''}`);
   });
   restart.addEventListener('click', () => begin(attempt.questions, attempt.message, attempt.mode));
@@ -352,6 +361,7 @@ function mountQuiz() {
   });
   if ([...topic.options].some((option) => option.value === params.get('topic'))) topic.value = params.get('topic');
   if ([...type.options].some((option) => option.value === params.get('type'))) type.value = params.get('type');
+  if ([...source.options].some((option) => option.value === params.get('source'))) source.value = params.get('source');
   updateDirectory();
   mountSampleChecks(form);
   if (requestedQuestion && (!patternScope || patternScope.has(requestedQuestion.id))) {
@@ -359,6 +369,13 @@ function mountQuiz() {
     updateDirectory();
     begin([requestedQuestion], '题型复习关联题');
   }
+}
+
+function completeExerciseCode(exercise) {
+  if (!exercise.driver) return exercise.code.trim();
+  const headers = exercise.driver.match(/^#include[^\n]*/gm) ?? [];
+  const driver = exercise.driver.replace(/^#include[^\n]*/gm, '').trim();
+  return ['#include <stdio.h>', ...headers, '', exercise.code.trim(), '', driver].join('\n');
 }
 
 function codingExerciseMarkup(exercise) {
@@ -378,10 +395,10 @@ function codingExerciseMarkup(exercise) {
     </div>
     <details><summary>提示</summary><p>${htmlEscape(exercise.hint)}</p></details>
     <details><summary>样例与边界检查</summary>${cases}</details>
-    <details><summary>推导和 C11 参考实现</summary>
+    <details><summary>推导和完整 C11 代码</summary>
       <ol>${exercise.steps.map((step) => '<li>' + htmlEscape(step) + '</li>').join('')}</ol>
-      ${codeBlock(exercise.code)}
-      ${exercise.driver ? '<p>本地试跑时把这段测试驱动放在函数实现后，并在文件顶端加上 <code>#include &lt;stdio.h&gt;</code>。</p>' + codeBlock(exercise.driver) : ''}
+      ${exercise.driver ? '<p>以下代码可直接编译。本地用 main 验证函数，评测平台已给 main 时只填写所要求的函数及辅助函数。</p>' : ''}
+      ${codeBlock(completeExerciseCode(exercise))}
     </details>
     <p class="exam-reference">对应回忆卷 · ${examReferences(exercise.source)}</p>`;
 }

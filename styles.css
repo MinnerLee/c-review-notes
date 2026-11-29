@@ -115,6 +115,7 @@ kbd { color: var(--muted); border: 1px solid var(--line); padding: 0 .32rem; bor
 .hero p, .lede { color: var(--muted); margin: .35rem 0 1.15rem; }
 .hero p { color: #e1eeff; max-width: 32ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.exam-knowledge-papers { margin-top: .65rem; }
 .button.primary { color: #eff7ff; background: #245383; border-color: #245383; }
 .hero .button { color: #eaf6ff; background: #132e51; border-color: #8db0d6; }
 .hero .button.primary { color: #112b47; background: #bce8f6; border-color: #bce8f6; }

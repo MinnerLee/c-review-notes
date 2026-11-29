@@ -6,6 +6,7 @@ const examQuestionTypes = {
 };
 
 const examPaperSources = [
+  ['mid26', autumn2026Paper.title, 'midterm'],
   ['pdf09', '2009–10 上 · 期中', 'midterm'],
   ['pdf23', '2023–24 上 · 期中', 'midterm'],
   ['pdf22en', '2022–23 上 · 期末（英文卷）', 'final'],
@@ -36,7 +37,7 @@ function loadExamPaper(paperId, rows) {
     choices: type === 'judge' ? ['正确', '错误'] : type === 'choice' || type === 'blank' ? answer : undefined,
     correct: type === 'judge' ? Number(!answer) : correct,
     reason: ['judge', 'choice', 'blank'].includes(type) ? explanation : answer,
-    sourceMissing: id === 'word' && Boolean(paper.url),
+    referenceCode: (paperId.startsWith('pdf') ? pdfExamPrograms : webExamPrograms)[paperId + '-' + id],
     diagram: paperDiagrams[paperId + '-' + id]
   }));
 }
@@ -54,7 +55,15 @@ function buildExamBank() {
     diagram, source, type: 'short', stage: source && source !== 'mid' ? 'final' : 'midterm'
   });
   const types = { '函数题': 'function', '算法设计': 'design', '编程题': 'coding' };
+  const autumnPaper = examPaperSources.find(({ id }) => id === 'mid26');
   return [
+    ...autumn2026Paper.sections.flatMap(({ title, questions }) => questions.map(question => ({
+      id: 'mid26-' + question.id, location: question.id, paper: autumnPaper,
+      title: question.title, topic: question.topic, choices: question.choices, correct: question.correct,
+      stage: autumnPaper.stage, type: question.choices ? 'choice' : types[title] || (question.tasks ? 'design' : 'short'),
+      prompt: question.stem, reason: question.answer, referenceCode: question.code,
+      provenance: '试卷整理', paperQuestion: question
+    }))),
     ...pdfExamQuestions,
     ...webExamQuestions,
     ...examQuestions,

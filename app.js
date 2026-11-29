@@ -19,6 +19,7 @@ const chapterUrl = (id, section) => id === 'patterns'
 
 select('catalog-menu').innerHTML = `
   <a class="catalog-overview" href="#home/course-guide">查看全部知识点</a>
+  <a class="catalog-overview" href="#home/exam-knowledge">历年考点地图</a>
   <div class="catalog-topics">${lessonGroups.map((group) => `<a href="${catalogHash(group)}">
     <strong>${group.title}</strong><span>${group.summary}</span>
   </a>`).join('')}</div>`;
@@ -89,6 +90,7 @@ function outlineLinks(chapterId, sections) {
 const homeSections = [
   { id: 'course-guide', title: '知识目录' },
   ...lessonGroups.map((group) => ({ id: 'topic-' + group.id, title: group.title })),
+  { id: 'exam-knowledge', title: '历年考点地图' },
   { id: 'quick-links', title: '常查知识点' },
 ];
 
@@ -105,6 +107,7 @@ function drawHome() {
           <a class="button primary" href="#home/course-guide">浏览知识目录</a>
           <a class="button" href="review.html">按题型复习</a>
           <a class="button" href="exam.html">做考试自测</a>
+          <a class="button" href="paper-2026-midterm.html">2026 秋期中与机考</a>
         </div>
       </div>
       <div class="hero-example" aria-label="C 语言示例">
@@ -124,6 +127,17 @@ function drawHome() {
           }).join('')}</ul>
         </details>
       `).join('')}</div>
+    </section>
+    <section class="home-section" id="exam-knowledge">
+      <h2>历年考点地图</h2>
+      <p>从知识点回查讲义，或按卷次找题。</p>
+      <div class="hero-actions">
+        ${examTopics.map(([id, title]) => `<a class="button" href="${examNoteLinks[examKnowledgeAnchors[id]]}">${title}</a>`).join('')}
+      </div>
+      <div class="hero-actions exam-knowledge-papers">
+        <a class="button" href="${examNoteLinks['exam-all-sources']}">历年卷次对照</a>
+        <a class="button" href="${examNoteLinks['2026-exam-index']}">2026 秋逐题索引</a>
+      </div>
     </section>
     <section class="home-section" id="quick-links">
       <h2>常查知识点</h2>

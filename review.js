@@ -163,7 +163,7 @@ function mountPatternReview(root, bank) {
       </div>
       <details class="pattern-mobile-nav"><summary>知识块目录</summary><nav aria-label="移动端知识块目录">${scopeLinks}</nav></details>
       ${groups.map(({ id, title, notes, patterns }) => `<section class="pattern-group" id="topic-${id}" data-pattern-group="${id}">
-        <header><h2>${htmlEscape(title)}</h2><span>${patterns.length} 个专题</span></header>
+        <header><h2>${htmlEscape(title)}</h2><a href="index.html${examNoteLinks[examKnowledgeAnchors[id]]}">回查历年考点</a></header>
         <div class="pattern-entries">${patterns.map((pattern) => patternMarkup(pattern, notes)).join('')}</div>
       </section>`).join('')}
     </article>

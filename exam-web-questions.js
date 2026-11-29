@@ -41,7 +41,7 @@ const webExamQuestions = [
   ...['byr24final','byr24net'].flatMap((id) => loadExamPaper(id, [
     ['avg', id === 'byr24final' ? '7-1' : '7-2', 'function', 'arrays', '大于平均值\n实现 int getBigNumbers(int numbers[], int bigNumbers[], int size)，把严格大于平均值的元素按输入顺序写入 bigNumbers 并返回数量。', '先求 sum，再逐个比较 (long long)numbers[i]*size > sum。命中时按顺序写入结果并增加数量。'],
     ['matrix', id === 'byr24final' ? '7-2' : '7-1', 'function', 'arrays', '矩阵加法\n输入行列数（1…10）和两个同形整数矩阵，分别实现函数读入、相加和输出。输出矩阵每行最后一个整数后无空格。', '双层循环读入。对各 (i,j) 令结果为 A[i][j]+B[i][j]。函数的二维数组形参要有正确的固定列宽 MAX_COL。'],
-    ['word', '7-3', 'function', 'strings', '旋风单词\n按题图给出的旋风顺序遍历单词，判断各字符是否按字母表排列。实现 int isCycloneWord(char *word)，满足返回 1。原卷例子是 adjourned。题图在回忆卷中标为暂缺。', '需要题图才能唯一确定遍历次序。这题保留作目录条目。取得题图后，按图的下标顺序逐对比较相邻访问字符。'],
+    ['word', '7-3', 'function', 'strings', '旋风单词\n实现 int isCycloneWord(char *word)，判断按旋风顺序访问到的字符是否按字母表排列。第一行是组数，随后每组是一个最长 30 个字符的单词。对每组输出 YES 或 NO。样例 adjourned 为 YES，abc 为 NO。题图在回忆卷中暂缺。', '汇编题源缺图。参考实现按公开同名谜题与本题样例所支持的规则，从左端开始交替取首尾字符，下标为 0、len−1、1、len−2 等。每步的字符应不小于前一步。adjourned 依序为 addejnoru，abc 依序为 acb。'],
     ['daily', '7-4', 'function', 'arrays', '当日之星\n每条记录是学号、首次登录时间（时分秒）和末次登出时间（时分秒）。实现 Create 动态分配记录数组和 Sort 按在线时长降序排列。无同分，每行输出一个学号。', '把两个时间各换算到秒，再求时长差。用 malloc 分配记录数组并检查，按时长降序排序，最后释放数组。']
   ])),
   ...loadExamPaper('byr24final', [
