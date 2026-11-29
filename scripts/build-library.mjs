@@ -35,7 +35,7 @@ const chapters = new Map([
   ['约瑟夫环课件：缩圈后怎样还原编号', ['josephus', '约瑟夫环 · 从模拟到递推', '缩圈重编号、样例推导与 C11 程序。']],
   ['第一次上机考试：五道题的复盘', ['first-lab', '第一次上机考试 · 五题复盘', '生肖、抽奖、达标、跨日时间差和行程解码。']],
   ['历年期中期末全考点', ['all-exam-topics', '历年期中期末全考点', '按七个知识块回查历年考点、推导、边界和卷次题号。']],
-  ['2026 秋期中与第二次机考复盘', ['autumn-2026', '2026 秋期中与第二次机考复盘', '逐题对应知识、考场推导及机试边界。']],
+  ['2026–2027 学年第一学期期中复盘', ['autumn-2026', '2026–2027 学年第一学期期中复盘', '逐题对应知识、考场推导及机试边界。']],
 ]);
 
 const [studyNotes, courseGuide] = (await Promise.all([input, extension].map((file) => readFile(file, 'utf8'))))
@@ -45,7 +45,7 @@ const source = studyNotes + '\n\n' + courseGuide.replace(/^# [^\n]+\n+/, '') + '
 const lines = source.split('\n');
 const sourceAnchors = [];
 const cleanLines = lines.map((line, number) => {
-  const anchor = line.match(/^\s*<a name="([a-z0-9-]+)"><\/a>\s*$/);
+  const anchor = line.match(/^\s*<a name="([\p{L}\p{N}-]+)"><\/a>\s*$/u);
   if (!anchor) return line;
   sourceAnchors.push([number, anchor[1]]);
   return '';

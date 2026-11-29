@@ -9,6 +9,7 @@
 .paper-page h3 span, .paper-limits { font-size: .9em; color: var(--muted); font-weight: 400; }
 .paper-page h4 { font-size: .95rem; margin: .7rem 0 .25rem; }
 .paper-page p, .paper-page ol { margin: .25rem 0 .6rem; }
+.paper-page .paper-subtitle { color: var(--muted); margin: -.25rem 0 1rem; }
 .paper-page ol { padding-inline-start: 1.6em; }
 .paper-page [id] { scroll-margin-top: calc(var(--header, 64px) + 1rem); }
 .paper-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
@@ -32,6 +33,7 @@
   .paper-screen, .skip { display: none !important; }
   #main.paper-page { width: auto; margin: 0; padding: 0; min-height: 0; }
   .paper-page h1 { font-size: 18pt; margin: 0 0 4mm; }
+  .paper-page .paper-subtitle { color: #3c4a60; margin: -2mm 0 4mm; }
   .paper-page h2 { font-size: 14pt; margin: 0 0 2mm; break-after: avoid; }
   .paper-page h3 { font-size: 11.5pt; margin: 0 0 1mm; break-after: avoid; }
   .paper-page h4 { font-size: 9.5pt; margin: 1.5mm 0 .5mm; break-after: avoid; }

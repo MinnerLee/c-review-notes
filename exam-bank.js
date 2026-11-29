@@ -6,7 +6,7 @@ const examQuestionTypes = {
 };
 
 const examPaperSources = [
-  ['mid26', autumn2026Paper.title, 'midterm'],
+  ['mid26', autumn2026Paper.sourceTitle, 'midterm'],
   ['pdf09', '2009–10 上 · 期中', 'midterm'],
   ['pdf23', '2023–24 上 · 期中', 'midterm'],
   ['pdf22en', '2022–23 上 · 期末（英文卷）', 'final'],

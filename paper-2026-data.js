@@ -1,7 +1,9 @@
 'use strict';
 
 const autumn2026Paper = {
-  title: '2026 秋 计导 304–306 班期中考试与第二次机考',
+  title: '2026–2027 学年第一学期期中',
+  sourceTitle: '26–27 上 · 期中（计导 304–306 班）',
+  subtitle: '计导 304–306 班 · 期中考试与第二次机考',
   sections: [
     { title: '单选题', questions: [
       {

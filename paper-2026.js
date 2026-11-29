@@ -30,6 +30,7 @@ function paperQuestionMarkup(question) {
 }
 
 document.getElementById('paper-title').textContent = autumn2026Paper.title;
+document.getElementById('paper-subtitle').textContent = autumn2026Paper.subtitle;
 document.getElementById('paper-nav').innerHTML = autumn2026Paper.sections.map(({ title, questions }, index) =>
   '<a href="#section-' + index + '">' + title + '（' + questions.length + '）</a>').join('') +
   '<a href="exam.html?source=mid26">自测这套卷</a>' +

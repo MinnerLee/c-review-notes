@@ -107,7 +107,7 @@ function drawHome() {
           <a class="button primary" href="#home/course-guide">浏览知识目录</a>
           <a class="button" href="review.html">按题型复习</a>
           <a class="button" href="exam.html">做考试自测</a>
-          <a class="button" href="paper-2026-midterm.html">2026 秋期中与机考</a>
+          <a class="button" href="paper-2026-midterm.html">26–27 上学期期中</a>
         </div>
       </div>
       <div class="hero-example" aria-label="C 语言示例">
@@ -136,7 +136,7 @@ function drawHome() {
       </div>
       <div class="hero-actions exam-knowledge-papers">
         <a class="button" href="${examNoteLinks['exam-all-sources']}">历年卷次对照</a>
-        <a class="button" href="${examNoteLinks['2026-exam-index']}">2026 秋逐题索引</a>
+        <a class="button" href="${examNoteLinks['2026-exam-index']}">26–27 上期中逐题索引</a>
       </div>
     </section>
     <section class="home-section" id="quick-links">
