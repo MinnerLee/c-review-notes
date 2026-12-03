@@ -14,7 +14,7 @@ const lessonGroups = [
   { id: 'input-output', review: 'strings', title: '输入输出与字符串', summary: '格式串、整行读取、字符数组和字符串函数。',
     chapters: ['io', 'notes-streams', 'notes-strings'] },
   { id: 'array-data', review: 'arrays', title: '数组、矩阵与结构体', summary: '一维与二维数组、排序查找、PTA 题解和记录建模。',
-    chapters: ['arrays', 'notes-array-course', 'notes-array-patterns', 'notes-arrays', 'notes-records'] },
+    chapters: ['arrays', 'notes-array-course', 'notes-matrix-practice', 'notes-array-patterns', 'notes-arrays', 'notes-records'] },
   { id: 'functions-memory', review: 'memory', title: '函数、指针与内存', summary: '参数传递、活动记录、数组指针和动态分配。',
     chapters: ['functions', 'pointers', 'notes-function-model', 'notes-memory-guide', 'notes-functions', 'notes-pointers'] },
   { id: 'algorithm-methods', review: 'algorithms', title: '迭代、枚举与状态机', summary: '从状态更新推导算法，练数位处理、质数和约瑟夫环。',

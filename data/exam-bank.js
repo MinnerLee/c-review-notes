@@ -15,7 +15,8 @@ const examPaperSources = [
   ['byr25mid', '25–26 上 · 期中', 'midterm', '25-26-1-计算导论与程序设计-期中'],
   ['byr24final', '24–25 上 · 期末', 'final', '24-25-1-计算导论与程序设计-期末'],
   ['byr24net', '24–25 上 · 期末（网安）', 'final', '24-25-1-计算导论与程序设计-期末（网络空间安全学院）'],
-  ['byr25com', '25–26 上 · 期末（信通）', 'final', '25-26-1-计算导论与程序设计-期末（信息与通信工程学院）']
+  ['byr25com', '25–26 上 · 期末（信通）', 'final', '25-26-1-计算导论与程序设计-期末（信息与通信工程学院）'],
+  ['matrix-practice', '二维数组与动态字符串实训', 'practice']
 ].map(([id, title, stage, slug]) => ({
   id, title, stage, url: slug ? 'https://wiki.byrdocs.org/exam/' + encodeURIComponent(slug) + '/' : ''
 }));
@@ -56,6 +57,7 @@ function buildExamBank() {
   });
   const types = { '函数题': 'function', '算法设计': 'design', '编程题': 'coding' };
   const autumnPaper = examPaperSources.find(({ id }) => id === 'mid26');
+  const matrixPractice = examPaperSources.find(({ id }) => id === 'matrix-practice');
   return [
     ...autumn2026Paper.sections.flatMap(({ title, questions }) => questions.map(question => ({
       id: 'mid26-' + question.id, location: question.id, paper: autumnPaper,
@@ -66,6 +68,7 @@ function buildExamBank() {
     }))),
     ...pdfExamQuestions,
     ...webExamQuestions,
+    ...matrixQuestions.map(question => ({ ...question, paper: matrixPractice, stage: matrixPractice.stage })),
     ...examQuestions,
     ...courseShortAnswers.map(([topic, question, points, diagram], index) =>
       written('course-short-' + index, topic, question, points, diagram)),

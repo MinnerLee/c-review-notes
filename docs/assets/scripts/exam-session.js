@@ -30,11 +30,12 @@ function mountQuiz() {
   let view, eligible = [];
   const options = entries => entries.map(([id, title]) => `<option value="${htmlEscape(id)}">${htmlEscape(title)}</option>`).join('');
   const sources = options(examPaperSources.map(({id, title}) => [id, title]));
+  const papers = options(examPaperSources.filter(({stage}) => stage !== 'practice').map(({id, title}) => [id, title]));
   root.innerHTML = `
     <div id="exam-modes" class="exam-mode-grid">
       <section class="exam-mode-card">
         <h2>一键做整套卷</h2>
-        <label>试卷 <select id="exam-paper">${sources}</select></label>
+        <label>试卷 <select id="exam-paper">${papers}</select></label>
         <label>计时 <select id="exam-clock-mode">
           <option value="0">正计时</option><option value="30">倒计时 30 分钟</option>
           <option value="60">倒计时 60 分钟</option><option value="90">倒计时 90 分钟</option>
@@ -67,8 +68,8 @@ function mountQuiz() {
         <label>知识块 <select id="exam-topic"><option value="">全部</option>${options(examTopics)}</select></label>
         <label>题型 <select id="exam-type"><option value="">全部</option>${options(Object.entries(examQuestionTypes))}</select></label>
         <label>难度参考 <select id="exam-difficulty"><option value="">全部</option>${options(Object.entries(difficultyLabels))}</select></label>
-        <label>范围 <select id="exam-stage"><option value="">全部</option><option value="midterm">期中</option><option value="final">期末</option></select></label>
-        <label>试卷来源 <select id="exam-source"><option value="">全部</option>${sources}</select></label>
+        <label>范围 <select id="exam-stage"><option value="">全部</option><option value="midterm">期中</option><option value="final">期末</option><option value="practice">课程实训</option></select></label>
+        <label>题目来源 <select id="exam-source"><option value="">全部</option>${sources}</select></label>
         <label>状态 <select id="exam-history"><option value="all">全部</option><option value="unseen">未做</option><option value="mistakes">错题</option><option value="favorites">收藏</option></select></label>
         <label>搜索 <input id="exam-search" type="search" placeholder="题名、题号或出处"></label>
         <label>组卷反馈 <select id="exam-mode"><option value="practice">逐题核对</option><option value="mock">整卷提交</option></select></label>
@@ -249,7 +250,7 @@ function mountQuiz() {
       `<label class="exam-option"><input type="radio" name="response" data-response value="${index}" ${response === String(index) ? 'checked' : ''}${lock}> <span>${htmlEscape(option)}</span></label>`).join('') :
       q.type === 'blank' ? `<label>答案 <input class="exam-input" data-response value="${htmlEscape(response)}"${lock}></label>` :
       `<label>${code ? '代码作答（C11）' : '文字作答'}<textarea data-response class="${code ? 'exam-code-editor' : ''}" rows="${code ? 15 : 8}" spellcheck="false"${lock}>${response ? '\n' + htmlEscape(response) : ''}</textarea></label>`;
-    const destination = examNoteLinks[q.paperQuestion ? '2026-exam-index' : examKnowledgeAnchors[q.topic]];
+    const destination = examNoteLinks[q.noteAnchor ?? (q.paperQuestion ? '2026-exam-index' : examKnowledgeAnchors[q.topic])];
     const reference = q.exercise ? codingExerciseMarkup(q.exercise) : `<p class="exam-solution-text">${htmlEscape(q.reason ?? '')}</p>
       ${q.diagram ? tree(q.diagram) : ''}${q.referenceCode ? codeBlock(q.referenceCode) : ''}`;
     const origin = q.paperQuestion ? `<a href="paper-2026-midterm.html#q-${q.location}">查看卷中原题</a>` :
@@ -293,11 +294,13 @@ function mountQuiz() {
 
   root.querySelectorAll('#exam-filters select').forEach(control => control.addEventListener('change', filter));
   select('exam-search').addEventListener('input', filter);
-  select('exam-source').addEventListener('change', event => {
-    if (!event.target.value) return;
-    select('exam-paper').value = event.target.value;
+  function syncSelectedPaper() {
+    const value = select('exam-source').value;
+    const paper = select('exam-paper');
+    if ([...paper.options].some(option => option.value === value)) paper.value = value;
     showPaperSize();
-  });
+  }
+  select('exam-source').addEventListener('change', syncSelectedPaper);
   select('exam-open-filters').addEventListener('click', () => { filterPanel.open = true; });
   select('exam-directory').addEventListener('change', event => {
     const {value, checked} = event.target;
@@ -425,8 +428,7 @@ function mountQuiz() {
     const value = params.get(key);
     if ([...field.options].some(option => option.value === value)) field.value = value;
   }
-  if (select('exam-source').value) select('exam-paper').value = select('exam-source').value;
-  showPaperSize();
+  syncSelectedPaper();
   if (['mistakes', 'favorites'].includes(params.get('view'))) history.value = params.get('view');
   filterPanel.open = Boolean(scope || location.hash === '#exam-filters' || (params.size && !params.has('question')));
   filter();

@@ -3,6 +3,7 @@ import MarkdownIt from 'markdown-it';
 
 const input = new URL('../notes/c-study-notes.md', import.meta.url);
 const extension = new URL('../notes/c-course-guide.md', import.meta.url);
+const matrixPractice = new URL('../notes/c-matrix-practice.md', import.meta.url);
 const output = new URL('../docs/assets/generated/library.js', import.meta.url);
 const markdown = new MarkdownIt({ html: false });
 const { escapeHtml } = markdown.utils;
@@ -32,16 +33,19 @@ const chapters = new Map([
   ['函数课件：接口、活动记录与模块化', ['function-model', '函数 · 接口与活动记录', '子程序设计、参数传递、调用树和模块化应用。']],
   ['递归课件：从调用树到复杂度', ['recursion-course', '递归 · 从调用树到复杂度', '阶乘、数位反转、最值、斐波那契和汉诺塔。']],
   ['数组课件：排序、查找与二维应用', ['array-course', '数组 · 排序、查找与二维应用', '字符数组、二分、转置、鞍点与迷宫。']],
+  ['二维数组与动态字符串实训', ['matrix-practice', '二维数组与动态字符串实训', '从两种字符串排序到网格模拟，逐题练习 7-13 至 7-25。']],
   ['约瑟夫环课件：缩圈后怎样还原编号', ['josephus', '约瑟夫环 · 从模拟到递推', '缩圈重编号、样例推导与 C11 程序。']],
   ['第一次上机考试：五道题的复盘', ['first-lab', '第一次上机考试 · 五题复盘', '生肖、抽奖、达标、跨日时间差和行程解码。']],
   ['历年期中期末全考点', ['all-exam-topics', '历年期中期末全考点', '按七个知识块回查历年考点、推导、边界和卷次题号。']],
   ['2026–2027 学年第一学期期中复盘', ['autumn-2026', '2026–2027 学年第一学期期中复盘', '逐题对应知识、考场推导及机试边界。']],
 ]);
 
-const [studyNotes, courseGuide] = (await Promise.all([input, extension].map((file) => readFile(file, 'utf8'))))
+const [studyNotes, courseGuide, practice] = (await Promise.all([input, extension, matrixPractice].map((file) => readFile(file, 'utf8'))))
   .map((document) => document.replace(/\r\n/g, '\n').trimEnd());
 const guideStart = studyNotes.split('\n').length + 1;
-const source = studyNotes + '\n\n' + courseGuide.replace(/^# [^\n]+\n+/, '') + '\n';
+const source = [studyNotes, courseGuide, practice]
+  .map((document, index) => index ? document.replace(/^# [^\n]+\n+/, '') : document)
+  .join('\n\n') + '\n';
 const lines = source.split('\n');
 const sourceAnchors = [];
 const cleanLines = lines.map((line, number) => {
@@ -91,7 +95,7 @@ for (const [index, heading] of levelTwo.entries()) {
     addSection('overview', '本章概览', heading.end, introEnd, subheads.filter((item) => item.start < introEnd));
   }
   for (const [number, root] of roots.entries()) {
-    const sectionId = 'part-' + (number + 1);
+    const sectionId = slug === 'matrix-practice' ? root.text.split(' ')[0] : 'part-' + (number + 1);
     const finish = roots[number + 1]?.start ?? end;
     targets.set(root.start, { url: '#' + id + '/' + sectionId });
     destinations.set(originalSlug(root.text), '#' + id + '/' + sectionId);
@@ -107,7 +111,7 @@ for (const [line, name] of sourceAnchors) {
   if (!target) throw new Error('Unresolved note anchor: ' + name);
   const url = targets.get(target.start).url;
   destinations.set(name, url);
-  if (name.startsWith('exam-all-') || name.startsWith('2026-exam-')) examNoteLinks[name] = url;
+  if (/^(?:exam-all-|2026-exam-|matrix-7-)/.test(name)) examNoteLinks[name] = url;
 }
 
 const originalLink = markdown.renderer.rules.link_open;
@@ -115,11 +119,13 @@ const unresolved = new Set();
 markdown.renderer.rules.link_open = (list, index, options, env, renderer) => {
   const token = list[index];
   const href = token.attrGet('href');
-  if (href && /^(?:c-(?:study-notes|course-guide)\.md)?#/.test(href)) {
+  if (href && /^(?:c-(?:study-notes|course-guide|matrix-practice)\.md)?#/.test(href)) {
     const key = decodeURIComponent(href.slice(href.indexOf('#') + 1));
     if (destinations.has(key)) token.attrSet('href', destinations.get(key));
     else unresolved.add(key);
   } else if (href && /^\.\.\/docs\/paper-2026-midterm\.html(?:#q-[2678]-\d+)?$/.test(href)) {
+    token.attrSet('href', href.slice('../docs/'.length));
+  } else if (href && /^\.\.\/docs\/exam\.html\?(?:source=matrix-practice|question=matrix-7-\d+)$/.test(href)) {
     token.attrSet('href', href.slice('../docs/'.length));
   } else if (href && !href.startsWith('https://')) {
     throw new Error('Unsupported outbound link: ' + href);

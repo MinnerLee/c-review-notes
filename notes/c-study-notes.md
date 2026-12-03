@@ -7,7 +7,7 @@
 | 想做什么 | 跳到哪里 |
 | --- | --- |
 | 查题解 | [阅读路线与题型索引](#阅读路线与题型索引) |
-| 学基础 | [基础知识与算法速查](#基础知识与算法速查) · [数组题专题](#数组题专题) · [字符串专题](#字符串专题) |
+| 学基础 | [基础知识与算法速查](#基础知识与算法速查) · [数组题专题](#数组题专题) · [字符串专题](#字符串专题) · [二维数组与动态字符串实训](c-matrix-practice.md#二维数组与动态字符串实训) |
 | 练函数和指针 | [指针入门专题](#指针入门专题) · [函数练习专题](#函数练习专题) |
 | 练算法 | [递归与位运算专题](#递归与位运算专题) · [网格搜索专题](#网格搜索专题) |
 | 考前复习 | [期中复习路线](#review-midterm) · [历年期中期末全考点](c-course-guide.md#历年期中期末全考点) · [26–27 上期中逐题索引](c-course-guide.md#2026-exam-index) · [做题检查与自测](#做题检查与自测) |
@@ -1972,6 +1972,8 @@ int main() {
 
 先读字符串个数 `n`，再读 `n` 行，每行长度小于 1000，空格属于字符串内容。按 ASCII 字典序升序输出，每行一个字符串。先分配能容纳 `n` 个 `char *` 的指针数组，再为每一行单独分配字符空间。
 
+和 [7-14 定长行的字符串排序](c-matrix-practice.md#matrix-7-14) 连着看。定长写法的一个排序元素是一整行字符，动态写法的一个排序元素是一个指针格。[在自测页做 7-15](../docs/exam.html?question=matrix-7-15)
+
 **详解索引**  [两层内存图](#pta-dynamic-memory-layout) · [整行读入](#pta-dynamic-input) · [999 字符边界](#pta-dynamic-boundary) · [qsort 比较函数](#pta-dynamic-qsort) · [逐句语法](#pta-dynamic-syntax) · [头文件对应](#pta-dynamic-headers) · [自测](#pta-dynamic-check) · [独立重写路线](#pta-dynamic-mastery)
 
 完整程序
@@ -1982,19 +1984,21 @@ int main() {
 #include <stdlib.h>
 #include <string.h>
 
-void skip_line() {
+static void skip_line(void) {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF)
         continue;
 }
 
-int cmp(const void *p, const void *q) {
-    const char *x = *(char *const *)p;
-    const char *y = *(char *const *)q;
+static int cmp(const void *p, const void *q) {
+    char *const *left = p;
+    char *const *right = q;
+    const char *x = *left;
+    const char *y = *right;
     return strcmp(x, y);
 }
 
-int main() {
+int main(void) {
     int input_n;
     if (scanf("%d", &input_n) != 1 || input_n <= 0)
         return 0;
@@ -2120,7 +2124,9 @@ char *const *slot = (char *const *)p;
 const char *text = *slot;
 ```
 
-第一行得到指针格的地址，大致对应 `&a[i]`。第二行才读出它指向的字符串地址，大致对应 `a[i]`。原代码把两行合为 `const char *x = *(char *const *)p;`。同理得到 `y` 后，用 `strcmp(x, y)` 比较字符内容。
+第一行得到指针格的地址，对应 `&a[i]`。第二行才读出格子里的字符串地址，对应 `a[i]`。也可以把两行合为 `const char *x = *(char *const *)p;`。同理得到 `y` 后，用 `strcmp(x, y)` 比较字符内容。
+
+`char *const *` 的 `const` 加在格子这一层。格子里实际保存的是 `char *`，先按这个类型取出指针值，再赋给 `const char *` 来读取字符。如果把参数转换为 `const char *const *` 后解引用，就会按 `const char *` 读取实际为 `char *` 的对象，超出了 C11 允许的类型访问范围。可查 [WG14 N1570 §6.5 第 6–7 段](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf#page=95)。
 
 | `strcmp(x, y)` 的结果 | 含义 | 例子 |
 | --- | --- | --- |
